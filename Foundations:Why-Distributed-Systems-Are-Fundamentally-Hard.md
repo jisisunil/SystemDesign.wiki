@@ -17,13 +17,13 @@ All five look identical from A's point of view: silence. This ambiguity is why i
 
 Every one of these is an assumption junior engineers make that principal engineers are paid to not make:
 
-The network is reliable. — False. Packets get dropped, links fail, switches misbehave.
-Latency is zero. — False. Speed of light is a hard constraint (~5ms per 1000km one-way minimum in fiber).
-Bandwidth is infinite. — False. Throughput ceilings exist and get hit under load.
-The network is secure. — False. Assume MITM, replay, spoofing are possible.
-Topology doesn't change. — False. Nodes join/leave, routes change, autoscaling shifts things constantly.
-There is one administrator. — False. Multi-cloud, multi-team, multi-vendor — nobody has full control.
-Transport cost is zero. — False. Serialization, connection setup, TLS handshakes all cost real time.
-The network is homogeneous. — False. Different protocols, MTUs, hardware — heterogeneity is universal.
+1. The network is reliable. — False. Packets get dropped, links fail, switches misbehave.
+1. Latency is zero. — False. Speed of light is a hard constraint (~5ms per 1000km one-way minimum in fiber).
+1. Bandwidth is infinite. — False. Throughput ceilings exist and get hit under load.
+1. The network is secure. — False. Assume MITM, replay, spoofing are possible.
+1. Topology doesn't change. — False. Nodes join/leave, routes change, autoscaling shifts things constantly.
+1. There is one administrator. — False. Multi-cloud, multi-team, multi-vendor — nobody has full control.
+1. Transport cost is zero. — False. Serialization, connection setup, TLS handshakes all cost real time.
+1. The network is homogeneous. — False. Different protocols, MTUs, hardware — heterogeneity is universal.
 
 Each fallacy maps directly to a design decision later (e.g., #2 and #7 are why batching and connection pooling exist; #1 is why every RPC needs a retry policy).
